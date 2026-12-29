@@ -1,5 +1,5 @@
 import {Providers}                  from "@/app/providers";
-import {nextMetadata, nextViewport} from "@/config/appMeta";
+import {nextMetadata, nextViewport, structuredData} from "@/config/appMeta";
 import {Metadata, Viewport}         from "next";
 import {Geist, Geist_Mono}          from "next/font/google";
 import React, {JSX}                 from "react";
@@ -53,6 +53,12 @@ export default function RootLayout({children,}: Readonly<{
 }>): JSX.Element {
   return (
     <html lang="ja">
+    <head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData)}}
+      />
+    </head>
     <body
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
