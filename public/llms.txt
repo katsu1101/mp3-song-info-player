@@ -1,0 +1,34 @@
+# とじょりん音楽プレイヤー
+
+> 戸定梨香さん（とじょりん）関連の音楽ファイルを、手元のフォルダから読み込んでブラウザで再生するプレイヤーです。音楽ファイルはサーバーへ送信されず、ブラウザが直接読みます。
+
+## 概要
+
+- 公開サイト: https://katsu1101.github.io/mp3-song-info-player/
+- GitHub リポジトリ: https://github.com/katsu1101/mp3-song-info-player
+- 作者: かつき (katsu1101) https://github.com/katsu1101
+
+## できること
+
+- 手元のフォルダを選んで、フォルダ内の音楽ファイルをまとめて読み込む
+- 曲名・アーティスト・ジャケット画像・歌詞を表示する
+- アルバム単位で曲を並べて表示する（グリッド／リスト表示）
+- 連続再生、シャッフル再生
+- Fantia の対応表をもとに、年・ディスク番号順に曲を並べる
+- ホーム画面に追加してアプリのように使う
+
+## 対応ファイル
+
+- 音声: mp3 / wav / ogg
+- 動画: mp4 / m4v / webm / mov
+- 画像: jpg / jpeg / png / gif / webp
+- 歌詞: txt（曲ファイルと同名）
+- 曲情報: json（曲ファイルと同名、schemaVersion: 1）
+
+## 動作環境
+
+フォルダを選ぶ機能（File System Access API）を使うため、Chrome や Edge など、対応したブラウザが必要です。
+
+## 推奨する出典表記
+
+とじょりん音楽プレイヤー（かつき） https://katsu1101.github.io/mp3-song-info-player/
