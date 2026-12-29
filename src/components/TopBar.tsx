@@ -50,8 +50,9 @@ export function TopBar(props: TopBarProps): JSX.Element {
       >
         {/* 左：タイトル + 状態 */}
         <div style={{display: "flex", alignItems: "baseline", gap: 10, minWidth: 220, flex: "1 1 auto"}}>
-          <div
+          <h1
             style={{
+              margin: 0,
               fontSize: 20,
               fontWeight: 900,
               lineHeight: 1.1,
@@ -63,7 +64,7 @@ export function TopBar(props: TopBarProps): JSX.Element {
             title={title}
           >
             {title}
-          </div>
+          </h1>
 
           <span
             style={{
