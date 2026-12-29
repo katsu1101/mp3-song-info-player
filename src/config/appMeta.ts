@@ -45,7 +45,7 @@ export const appMeta: AppMeta = {
   name: "とじょりん音楽プレイヤー",
   shortName: "とじょ音プレ",
   title: "とじょりん音楽プレイヤー",
-  description: "とじょりん関連の音楽ファイル（mp3など）を再生するアプリ",
+  description: "戸定梨香さん（とじょりん）関連の音楽ファイルを、手元のフォルダから読み込んでブラウザで再生するプレイヤー。曲名・ジャケット・歌詞を表示し、アルバム単位で並べて連続再生やシャッフル再生ができます。音楽ファイルはサーバーへ送信されません。",
   url: "https://katsu1101.github.io/mp3-song-info-player",
 
   themeColor: "#ffd9d9",
@@ -95,9 +95,27 @@ export const nextMetadata: Metadata = {
   applicationName: appMeta.name,
   title: appMeta.title,
   description: appMeta.description,
-  metadataBase: new URL(appMeta.url),
+  keywords: ["とじょりん", "戸定梨香", "音楽プレイヤー", "MP3プレイヤー", "歌詞表示", "Fantia"],
+  authors: [{name: "かつき (katsu1101)", url: "https://github.com/katsu1101"}],
+  creator: "かつき (katsu1101)",
+  publisher: "かつき (katsu1101)",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {index: true, follow: true},
+  },
+  appleWebApp: {
+    capable: true,
+    title: appMeta.shortName,
+    statusBarStyle: "default",
+  },
+  formatDetection: {telephone: false},
+  metadataBase: new URL(`${appMeta.url}/`),
   alternates: {
-    canonical: "./",
+    canonical: `${appMeta.url}/`,
+    types: {
+      "text/plain": [{url: `${basePath}/llms.txt`, title: "llms.txt"}],
+    },
   },
   icons: {
     icon: [
@@ -116,7 +134,7 @@ export const nextMetadata: Metadata = {
   openGraph: {
     title: appMeta.title,
     description: appMeta.description,
-    url: appMeta.url,
+    url: `${appMeta.url}/`,
     siteName: appMeta.name,
     locale: "ja_JP",
     type: "website",
@@ -142,7 +160,33 @@ export const nextMetadata: Metadata = {
 
 export const nextViewport: Viewport = {
   themeColor: appMeta.themeColor,
+  colorScheme: "light dark",
 };
+
+/* ---------------------------
+ * 構造化データ（JSON-LD）用
+ * ------------------------- */
+
+export const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: appMeta.name,
+  alternateName: appMeta.shortName,
+  description: appMeta.description,
+  url: `${appMeta.url}/`,
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Web",
+  inLanguage: "ja",
+  browserRequirements: "フォルダ選択（File System Access API）に対応したブラウザ",
+  offers: {"@type": "Offer", price: "0", priceCurrency: "JPY"},
+  author: {
+    "@type": "Person",
+    name: "かつき",
+    url: "https://github.com/katsu1101",
+    sameAs: ["https://x.com/katsu1101"],
+  },
+  image: `${appMeta.url}${appMeta.ogImagePath}`,
+} as const;
 
 /* ---------------------------
  * Next.js (app/manifest.ts) 用
@@ -150,14 +194,28 @@ export const nextViewport: Viewport = {
 
 export function buildManifest(): MetadataRoute.Manifest {
   return {
+    id: appMeta.startUrl,
     name: appMeta.name,
     short_name: appMeta.shortName,
     description: appMeta.description,
+    lang: "ja",
+    dir: "ltr",
+    categories: ["music", "entertainment"],
     start_url: appMeta.startUrl,
     scope: appMeta.scope,
     display: "standalone",
     background_color: appMeta.backgroundColor,
     theme_color: appMeta.themeColor,
     icons: appMeta.icons.map(toManifestIcon),
+    screenshots: [
+      {
+        src: `${basePath}${appMeta.ogImagePath}`,
+        sizes: "1200x630",
+        type: "image/png",
+        form_factor: "wide",
+        label: appMeta.name,
+      },
+    ],
+    prefer_related_applications: false,
   };
 }
